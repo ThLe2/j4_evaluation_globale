@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Évaluation globale — Règles de bonne conduite et contrôles</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16243B; --blue:#1F4E79; --blue-2:#2E75B6; --paper:#F5F2EB;
+    --card:#FFFFFF; --ink:#1d2733; --muted:#5d6b7a; --line:#e3ddd0; --gold:#B08D57;
+    --ok:#2F7A4F; --ok-bg:#EAF4ED; --ko:#B23B3B; --ko-bg:#FAEDED;
+    --amber:#B5852A; --amber-bg:#FBF1DC;
+    --shadow:0 1px 2px rgba(22,36,59,.05),0 8px 24px rgba(22,36,59,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Karla',-apple-system,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:28px 20px 64px}
+  .card-main{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+  .header{background:var(--navy);color:#fff;padding:30px 34px}
+  .chapter-tag{display:inline-block;background:rgba(255,255,255,.14);color:#e9eef6;padding:5px 13px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+  .chapter-tag span{color:var(--gold)}
+  .header h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(23px,4.2vw,33px);line-height:1.14;letter-spacing:-.01em;margin-bottom:8px}
+  .header p{font-size:14px;color:#b9c4d4}
+  .gold-rule{height:3px;width:60px;background:var(--gold);border:0;margin:16px 0 0}
+  .body{padding:30px 34px}
+  .identity{text-align:center;padding:14px 0}
+  .identity h2{font-family:'Fraunces',serif;font-weight:600;font-size:21px;color:var(--navy);margin-bottom:8px}
+  .identity p.sub{color:var(--muted);margin-bottom:26px;font-size:14.5px}
+  .form-group{margin-bottom:16px;text-align:left;max-width:420px;margin-left:auto;margin-right:auto}
+  .form-group label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px;letter-spacing:.02em}
+  .form-group input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:9px;font-size:15px;font-family:'Karla',sans-serif;transition:border-color .2s;background:#fdfcf9}
+  .form-group input:focus{outline:none;border-color:var(--blue-2)}
+  .btn{cursor:pointer;font-family:'Karla',sans-serif;font-weight:700;font-size:15px;letter-spacing:.03em;border-radius:10px;transition:transform .12s,box-shadow .15s,filter .15s,background .15s}
+  .btn-primary{background:var(--blue);color:#fff;border:none;padding:13px 34px;margin:6px}
+  .btn-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,78,121,.28)}
+  .btn-primary:disabled{opacity:.45;cursor:not-allowed}
+  .btn-gold{background:var(--gold);color:var(--navy)}
+  .btn-gold:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-2px)}
+  .btn-secondary{background:#fff;color:var(--blue);border:1.5px solid var(--blue);padding:11px 28px;margin:6px}
+  .btn-secondary:hover:not(:disabled){background:#f0f4f9}
+  .btn-secondary:disabled{opacity:.4;cursor:not-allowed;border-color:#bbb;color:#bbb}
+  .stagiaire-bar{background:#efeadf;padding:11px 34px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .stagiaire-bar strong{color:var(--navy)}
+  .consigne{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:12px 16px;margin-bottom:20px;font-size:13.5px;line-height:1.5;color:#3a4654}
+  .consigne b{color:var(--navy)}
+  .meta{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .progress{flex:1;min-width:180px}
+  .progress .track{height:8px;background:#e6e0d3;border-radius:99px;overflow:hidden}
+  .progress .fill{height:100%;width:0;background:var(--blue-2);border-radius:99px;transition:width .4s cubic-bezier(.2,.7,.2,1)}
+  .progress .plabel{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .scorepill{font-family:'Fraunces',serif;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 15px;font-size:14.5px}
+  .scorepill b{color:var(--blue);font-size:17px}
+  .cq{background:#fff;border:1px solid var(--line);border-radius:11px;padding:16px 18px;margin-bottom:13px;box-shadow:var(--shadow)}
+  .cq .ask{font-weight:600;font-size:15px;color:var(--ink);margin-bottom:10px;display:flex;gap:10px;align-items:flex-start}
+  .cq .ask .qn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-family:'Fraunces',serif;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .theme-tag{display:inline-block;background:#eef3f9;color:var(--blue);font-size:11px;font-weight:700;border-radius:5px;padding:2px 8px;margin-left:8px;letter-spacing:.02em;vertical-align:middle;white-space:nowrap}
+  .multi-tag{display:inline-block;background:#fbf1dc;color:var(--amber);font-size:11px;font-weight:700;border-radius:5px;padding:2px 8px;margin-left:6px;letter-spacing:.02em;vertical-align:middle;white-space:nowrap}
+  select.cs{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:9px;font-size:14.5px;font-family:'Karla',sans-serif;background:#fdfcf9;color:var(--ink);cursor:pointer;transition:border-color .15s}
+  select.cs:focus{outline:none;border-color:var(--blue-2)}
+  select.cs:disabled{cursor:default;opacity:1}
+  select.cs.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
+  select.cs.ko{border-color:var(--ko);background:var(--ko-bg);color:var(--ko)}
+  .checks{display:flex;flex-direction:column;gap:8px}
+  .checks label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:9px;padding:10px 13px;background:#fdfcf9;cursor:pointer;font-size:14.5px;transition:.15s}
+  .checks label:hover{border-color:var(--blue-2)}
+  .checks label.ok{border-color:var(--ok);background:var(--ok-bg)}
+  .checks label.ko{border-color:var(--ko);background:var(--ko-bg)}
+  .checks input{margin-top:3px}
+  .open-tag{display:inline-block;background:#eaf4ed;color:var(--ok);font-size:11px;font-weight:700;border-radius:5px;padding:2px 8px;margin-left:6px;letter-spacing:.02em;vertical-align:middle;white-space:nowrap}
+  textarea.oa{width:100%;min-height:96px;padding:11px 13px;border:1.5px solid var(--line);border-radius:9px;font-size:14.5px;font-family:'Karla',sans-serif;background:#fdfcf9;color:var(--ink);resize:vertical;line-height:1.5}
+  textarea.oa:focus{outline:none;border-color:var(--blue-2)}
+  textarea.oa:disabled{cursor:default;opacity:1;background:#f7f5ef;border-color:var(--gold)}
+  .oa-hint{font-size:11.5px;color:var(--muted);margin-top:5px;font-style:italic}
+  .model{background:#f7f5ef;border:1px solid var(--gold);border-radius:9px;padding:13px 15px;margin-top:11px}
+  .model h5{margin:0 0 7px;font-family:'Fraunces',Georgia,serif;font-size:14px;color:var(--navy)}
+  .model p{margin:0 0 7px;font-size:13.5px;line-height:1.55}
+  .model ul{margin:6px 0 0;padding-left:17px;font-size:13px}
+  .model li{margin-bottom:3px}
+  .model .ref{color:var(--gold);font-weight:700;font-size:11.5px}
+  .model .note{font-size:12px;color:var(--muted);font-style:italic;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}
+  .pass-banner{border-radius:10px;padding:15px 18px;margin:14px 0 4px;font-size:14.5px;line-height:1.55}
+  .pass-banner.ok{background:var(--ok-bg);border:1.5px solid var(--ok);color:#1f5c39}
+  .pass-banner.ko{background:var(--amber-bg);border:1.5px solid var(--amber);color:#8a6420}
+  .pass-banner b{display:block;font-family:'Fraunces',Georgia,serif;font-size:16px;margin-bottom:5px}
+  .cfb{max-height:0;overflow:hidden;opacity:0;transition:max-height .4s,opacity .35s;font-size:13px;border-left:3px solid var(--line);padding-left:14px}
+  .cfb.show{max-height:320px;opacity:1;margin-top:12px}
+  .cfb.good{border-color:var(--ok);color:#1c5234} .cfb.bad{border-color:var(--ko);color:#7a2222}
+  .cfb .vd{font-weight:700}
+  .cfb .ref{display:inline-block;margin-top:6px;font-size:12px;color:var(--blue);background:#eef3f9;border-radius:6px;padding:2px 8px;font-weight:600}
+  .actions{margin-top:24px;text-align:center}
+  .result-screen{text-align:center;padding:20px 0}
+  .score-circle{width:132px;height:132px;border-radius:50%;margin:0 auto 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 24px rgba(22,36,59,.18)}
+  .score-circle.excellent{background:var(--ok)} .score-circle.good{background:var(--blue)}
+  .score-circle.average{background:var(--amber)} .score-circle.poor{background:var(--ko)}
+  .score-circle .sv{font-family:'Fraunces',serif;font-size:30px;font-weight:600}
+  .score-circle .sl{font-size:12px;opacity:.95;margin-top:2px;letter-spacing:.05em}
+  .result-msg{font-family:'Fraunces',serif;font-size:21px;font-weight:600;margin-bottom:8px;color:var(--navy)}
+  .result-detail{color:var(--muted);font-size:14px;margin-bottom:20px;max-width:56ch;margin-left:auto;margin-right:auto}
+  .recap{text-align:left;max-width:600px;margin:0 auto 8px}
+  .recap h4{font-family:'Fraunces',serif;font-weight:600;font-size:15px;color:var(--navy);margin-bottom:6px}
+  .recap-row{display:flex;align-items:center;gap:11px;padding:9px 4px;border-bottom:1px solid var(--line);font-size:13.5px}
+  .recap-row .dot{flex:none;width:11px;height:11px;border-radius:50%}
+  .recap-row .lab{flex:1;color:var(--ink)}
+  .recap-row .sc{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+  .recap-row .hint{flex-basis:100%;font-size:12px;color:var(--blue);padding-left:22px}
+  .pdf-info{background:var(--amber-bg);border-left:4px solid var(--amber);padding:12px 16px;border-radius:8px;text-align:left;font-size:13px;color:#6d4c00;margin:18px 0}
+  .pdf-info strong{display:block;margin-bottom:4px}
+  .note{background:#eef3f9;border-left:4px solid var(--blue-2);padding:12px 16px;border-radius:8px;text-align:left;font-size:13px;color:var(--blue);margin:16px 0;line-height:1.5}
+  footer{margin-top:26px;text-align:center;font-size:12px;color:#9a9384;letter-spacing:.04em}
+</style>
+
+<style>body{-webkit-user-select:none;-moz-user-select:none;user-select:none}
+textarea,input{-webkit-user-select:text;-moz-user-select:text;user-select:text}</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card-main">
+    <div class="header">
+      <div class="chapter-tag">IOBSP Niveau 2 · Bloc 2 <span>/</span> Journée 4 — Évaluation globale</div>
+      <h1>Évaluation globale — Règles de bonne conduite et contrôles</h1>
+      <p>40 questions · 22 à choix + 18 ouvertes (format examen) · environ 1 h 30 · seuil de réussite 70 %</p>
+      <hr class="gold-rule">
+    </div>
+
+    <div id="screen-identity" class="body">
+      <div class="identity">
+        <h2>Avant de commencer</h2>
+        <p class="sub">Renseignez vos informations pour personnaliser votre attestation de réussite.</p>
+        <div class="form-group"><label for="nom">Nom</label><input type="text" id="nom" placeholder="Votre nom de famille" autocomplete="family-name"></div>
+        <div class="form-group"><label for="prenom">Prénom</label><input type="text" id="prenom" placeholder="Votre prénom" autocomplete="given-name"></div>
+        <button class="btn btn-primary" id="btn-start" disabled onclick="startQuiz()">Commencer l'évaluation</button>
+      </div>
+    </div>
+
+    <div id="screen-quiz" style="display:none;">
+      <div class="stagiaire-bar"><span>Stagiaire&nbsp;: <strong id="stagiaire-name"></strong></span><span id="date-quiz"></span></div>
+      <div class="body">
+        <div class="consigne"><b>🎯 Évaluation globale — Journée 4.</b> 40 questions couvrant les cinq modules : <b>22 questions à choix</b> et <b>18 questions ouvertes</b> rédigées, au format de l'épreuve.<br><br>Le pourcentage affiché en fin d'évaluation est calculé sur les <b>22 questions à choix</b>. Les questions ouvertes ne sont pas notées automatiquement : la réponse attendue et les points de correction s'affichent à la validation, et votre rédaction est reproduite dans l'attestation pour relecture par votre formateur.<br><br><b>Format de l'épreuve réelle :</b> <b>55 questions de type QCM</b> et <b>45 questions ouvertes</b>. <b>70 % de réussite</b> sont exigés pour obtenir l'examen.<br><br>Copier-coller désactivé. Prenez votre temps : cette évaluation demande environ 1 h 30.</div>
+        <div class="meta">
+          <div class="progress"><div class="track"><div class="fill" id="fill"></div></div><div class="plabel" id="plabel">0 / 40 répondu</div></div>
+          <div class="scorepill">Score&nbsp;: <b id="score">—</b> / 22</div>
+        </div>
+        <div id="qcm"></div>
+        <div class="actions"><button class="btn btn-primary" id="btn-validate" disabled onclick="validateQuiz()">Validation et génération du PDF</button></div>
+      </div>
+    </div>
+
+    <div id="screen-result" style="display:none;">
+      <div class="stagiaire-bar"><span>Stagiaire&nbsp;: <strong id="stagiaire-name-2"></strong></span><span id="date-quiz-2"></span></div>
+      <div class="body">
+        <div class="result-screen">
+          <div class="score-circle" id="score-circle"><div class="sv" id="score-value">0/22</div><div class="sl" id="score-label">questions</div></div>
+          <div class="result-msg" id="result-message"></div>
+          <div id="pass-banner" style="display:none;"></div>
+          <div class="result-detail" id="result-detail"></div>
+          <div class="recap" id="recap-block"><h4>Bilan par thème</h4><div id="recap-list"></div></div>
+          <div class="note" id="note-pdf" style="display:none;"></div>
+          <div class="actions">
+            <button class="btn btn-secondary" id="btn-restart" onclick="restartQuiz()">↻ Refaire l'évaluation</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+  </div>
+</div>
+
+<script>
+const CFG = {"THEME_INFO": {"A": {"label": "M1 — Les règles de bonne conduite"}, "B": {"label": "M2 — Rémunération et conflits d'intérêts"}, "C": {"label": "M3 — Prévention et traitement du surendettement"}, "D": {"label": "M4 — Les infractions et les sanctions"}, "E": {"label": "M5 — Le dispositif de contrôle"}}, "THEME_ORDER": ["A", "B", "C", "D", "E"], "QUESTIONS": [{"th": "A", "kind": "qcm", "ask": "Quels qualificatifs l'article L. 519-4-1 impose-t-il au comportement de l'intermédiaire ? (plusieurs réponses)", "options": ["Honnête", "Équitable", "Transparent", "Désintéressé"], "correct": [0, 1, 2], "multi": true, "expl": "Le texte exige un comportement honnête, équitable, transparent et professionnel, en tenant compte des droits et intérêts des clients, y compris potentiels. Le désintéressement n'y figure pas : l'intermédiaire est rémunéré, ce qui est l'objet même des règles de transparence.", "ref": "art. L. 519-4-1 C. mon. fin."}, {"th": "A", "kind": "qcm", "ask": "À partir de quel moment les obligations de l'IOBSP s'appliquent-elles ?", "options": ["À la signature du mandat", "À la remise de l'offre de crédit", "Dès le premier contact : le texte vise le client, y compris le client potentiel", "À compter du déblocage des fonds"], "correct": [2], "multi": false, "expl": "La formule « y compris des clients potentiels » figure à l'article L. 519-4-1 et se retrouve aux articles R. 519-20 et R. 519-21. Les obligations naissent avec quelqu'un qui ne deviendra peut-être jamais client.", "ref": "art. L. 519-4-1 C. mon. fin."}, {"th": "A", "kind": "qcm", "ask": "Un établissement de crédit détient 8 % du capital d'un cabinet de courtage. La déclaration au client est-elle due ?", "options": ["Oui, toute participation se déclare", "Non : le seuil est fixé à plus de 10 % des droits de vote ou du capital", "Oui, uniquement si le client le demande", "Non, la participation ne se déclare que dans l'autre sens"], "correct": [1], "multi": false, "expl": "Le seuil de l'article R. 519-20 est de plus de 10 %. À 8 %, la déclaration n'est pas due. Le seuil joue en revanche bien dans les deux sens dès qu'il est franchi.", "ref": "art. R. 519-20 C. mon. fin."}, {"th": "A", "kind": "qcm", "ask": "Quelle est la finalité du recueil des ressources, charges et prêts en cours imposé par l'article R. 519-21 ?", "options": ["Permettre à l'intermédiaire de vérifier lui-même la solvabilité", "Permettre à l'établissement de crédit ou à la société de financement de vérifier la solvabilité", "Alimenter le fichier des incidents de remboursement", "Constituer le dossier de surendettement en cas de difficulté"], "correct": [1], "multi": false, "expl": "Le texte est explicite. L'intermédiaire collecte la matière, le prêteur vérifie — au titre de l'article L. 312-16 du code de la consommation. Confondre les deux revient à s'attribuer une obligation qui n'est pas la sienne.", "ref": "art. R. 519-21 C. mon. fin."}, {"th": "A", "kind": "qcm", "ask": "Un mandataire exclusif d'un établissement est-il tenu d'analyser un nombre suffisant de contrats pour fonder une analyse objective du marché ?", "options": ["Oui, c'est une règle commune à tous les IOBSP", "Non : l'article R. 519-28 appartient aux règles supplémentaires applicables aux courtiers et à leurs mandataires", "Oui, dès lors que l'opération porte sur un crédit", "Non, et aucun IOBSP n'est tenu d'analyser le marché"], "correct": [1], "multi": false, "expl": "Les articles R. 519-27 à R. 519-33 forment la sous-section 2, intitulée « Règles supplémentaires applicables aux courtiers en opérations de banque et en services de paiement et à leurs mandataires ». Un mandataire exclusif explique et met en garde au titre de R. 519-22, mais n'analyse pas le marché. La dernière proposition est fausse : les courtiers, eux, y sont tenus.", "ref": "art. R. 519-27 et R. 519-28 C. mon. fin."}, {"th": "A", "kind": "open", "ask": "Un client potentiel vous appelle. Rédigez ce que vous devez lui communiquer sur vous-même avant toute autre chose, et dites à quelle question ces informations répondent.", "model": "Je dois lui communiquer cinq séries d'informations. Mon identité : nom ou dénomination sociale et adresse professionnelle. Mon immatriculation : mon numéro au registre unique tenu par l'ORIAS et la catégorie dans laquelle je suis immatriculé, sachant que ce registre est public et qu'il peut le vérifier en ligne. Les modalités de réclamation : la procédure applicable, les coordonnées du service compétent et celles de l'Autorité de contrôle prudentiel et de résolution. Mes liens capitalistiques : toute participation supérieure à dix pour cent des droits de vote ou du capital, que je détiendrais dans un établissement ou qu'un établissement détiendrait dans mon cabinet. Enfin l'exclusivité : si je suis contractuellement tenu de travailler exclusivement avec un ou plusieurs établissements, avec leur nom, et à défaut le nom de mes partenaires à sa demande. Ces cinq blocs répondent tous à la même question, qu'il ne posera jamais à voix haute : pour qui travaillez-vous vraiment ?", "points": ["Identité et adresse professionnelle", "Numéro ORIAS et catégorie", "Procédure de réclamation et coordonnées de l'ACPR", "Participations supérieures à 10 %, dans les deux sens", "Exclusivité et nom des établissements", "Finalité : la transparence sur l'indépendance réelle"], "expl": "", "ref": "art. R. 519-20 C. mon. fin.", "minlen": 120}, {"th": "A", "kind": "open", "ask": "Distinguez les deux volets du recueil imposé par l'article R. 519-21 : contenu et finalité de chacun.", "model": "Le premier volet porte sur les connaissances et l'expérience du client en matière d'opérations de banque, ainsi que sur sa situation financière et ses besoins. Sa finalité est propre à l'intermédiaire : elle lui permet d'offrir des services, contrats ou opérations adaptés à la situation du client, et elle conditionne l'adaptation des explications qu'il devra fournir au titre de l'article R. 519-22. Le second volet porte sur les ressources, les charges et les prêts en cours contractés par le client. Sa finalité est différente et le texte la précise : ces informations doivent permettre à l'établissement de crédit ou à la société de financement de vérifier la solvabilité de l'emprunteur. L'intermédiaire est donc en amont de l'obligation du prêteur ; il collecte la matière de l'analyse sans s'y substituer et sans en décharger le prêteur.", "points": ["Premier volet : connaissances, expérience, situation financière, besoins", "Finalité : proposer une opération adaptée et calibrer les explications", "Second volet : ressources, charges, prêts en cours", "Finalité : permettre à l'établissement de vérifier la solvabilité", "L'intermédiaire ne se substitue pas au prêteur"], "expl": "", "ref": "art. R. 519-21 C. mon. fin.", "minlen": 120}, {"th": "A", "kind": "open", "ask": "Distinguez l'obligation de l'article R. 519-22 et celle de l'article R. 519-28 : débiteur, situation dans le code, et contenu.", "model": "L'article R. 519-22 figure parmi les règles communes et s'impose à tout intermédiaire, quelle que soit sa catégorie : il oblige à présenter au client les caractéristiques essentielles du service, de l'opération ou du contrat proposé, en adaptant le contenu et la forme des explications à son niveau de connaissance et d'expérience. L'article R. 519-28 appartient au contraire à une sous-section distincte, intitulée « Règles supplémentaires applicables aux courtiers en opérations de banque et en services de paiement et à leurs mandataires », qui regroupe les articles R. 519-27 à R. 519-33. Il impose à ces seuls intermédiaires d'analyser un nombre suffisant de contrats offerts pour fonder une analyse objective du marché et recommander ou proposer un contrat adapté aux besoins du client, de fournir une description et une comparaison des différents types de contrats disponibles sur le marché de manière personnalisée, et d'éclairer le client sur l'étendue de ses devoirs et obligations. La différence tient donc d'abord au débiteur : tout IOBSP explique et met en garde, mais seuls les courtiers et leurs mandataires analysent le marché.", "points": ["R. 519-22 : règle commune, due par tout IOBSP", "Contenu : caractéristiques essentielles, explications adaptées", "R. 519-27 à R. 519-33 : sous-section de règles SUPPLÉMENTAIRES", "Débiteurs : les courtiers et leurs mandataires seulement", "R. 519-28 : analyse objective du marché, comparaison des contrats"], "expl": "", "ref": "art. R. 519-22, R. 519-27 et R. 519-28 C. mon. fin.", "minlen": 130}, {"th": "A", "kind": "open", "ask": "Un contrôle est annoncé dans votre cabinet. Quels supports vérifiez-vous en priorité, et pourquoi ?", "model": "Je commence par les supports visibles de l'extérieur : publicités, plaquettes, site internet, signatures de courriels et modèles de correspondance. L'article R. 519-24 impose en effet que toute publicité, tout document à usage professionnel et toute correspondance émanant de l'intermédiaire mentionne son nom ou sa dénomination sociale, son adresse professionnelle, son numéro d'immatriculation à l'ORIAS et sa catégorie. C'est le manquement le plus facile à constater, puisqu'il ne suppose aucune investigation : il suffit de regarder le support. Le défaut le plus fréquent consiste à ne faire apparaître que la marque commerciale d'un réseau, sans que le client puisse identifier l'entité juridique avec laquelle il traite. Je vérifie ensuite les dossiers clients au regard de l'article R. 519-23 : présence du recueil, de l'analyse et, le cas échéant, de la recommandation motivée sur support durable. Un dossier irréprochable ne rattraperait pas une plaquette non conforme : ce sont deux obligations distinctes.", "points": ["Priorité aux supports visibles : publicités, plaquettes, site, courriels", "Fondement : article R. 519-24 et ses quatre mentions", "Manquement facile à constater, sans investigation", "Défaut fréquent : seule la marque commerciale apparaît", "Puis les dossiers au regard de l'article R. 519-23"], "expl": "", "ref": "art. R. 519-23 et R. 519-24 C. mon. fin.", "minlen": 110}, {"th": "B", "kind": "qcm", "ask": "Qu'entend-on par rémunération au sens de l'article R. 519-5 ?", "options": ["La seule commission versée en numéraire", "Tout versement pécuniaire ou toute autre forme d'avantage économique convenu et lié à la prestation d'intermédiation", "Les seules sommes versées par le client", "Les seules sommes versées par l'établissement"], "correct": [1], "multi": false, "expl": "La notion est large à dessein : rétrocession, remise, avantage en nature. Le critère décisif est le lien entre l'avantage perçu et la prestation. On ne sort donc pas du statut en habillant sa rémunération.", "ref": "art. R. 519-5 C. mon. fin."}, {"th": "B", "kind": "qcm", "ask": "À partir de quand un IOBSP peut-il percevoir sa rémunération du client ?", "options": ["À la signature du mandat", "À l'accord de principe de l'établissement", "À l'acceptation de l'offre par l'emprunteur", "Après le versement effectif des fonds prêtés"], "correct": [3], "multi": false, "expl": "C'est le curseur de l'article L. 519-6. Ni l'accord de principe, ni l'édition de l'offre, ni son acceptation, ni la signature de l'acte n'ouvrent le droit de percevoir.", "ref": "art. L. 519-6 C. mon. fin."}, {"th": "B", "kind": "qcm", "ask": "Le dossier est refusé par la banque. Le mandat prévoyait 900 € d'honoraires. Que doit le client ?", "options": ["Les 900 €, le travail ayant été accompli", "Rien : les fonds n'ont jamais été versés", "La moitié, au titre du travail accompli", "Les 900 € si le refus est imputable au client"], "correct": [1], "multi": false, "expl": "Sans versement effectif des fonds, aucune somme n'est exigible. Une clause contraire ne rétablit pas le droit de percevoir : on n'écarte pas par contrat une interdiction posée par la loi.", "ref": "art. L. 519-6 C. mon. fin."}, {"th": "B", "kind": "qcm", "ask": "Que dispose l'article R. 519-25 en matière de rémunération du personnel ?", "options": ["Toute rémunération variable est interdite", "Lorsque l'IOBSP fournit un service de conseil au sens de L. 519-1-1, la rémunération de son personnel au titre de ce service ne dépend pas exclusivement des objectifs de vente", "La rémunération du personnel est plafonnée à 20 % de variable", "La rémunération des dirigeants ne peut dépendre des objectifs de vente"], "correct": [1], "multi": false, "expl": "Le mot « exclusivement » est décisif : la part variable reste licite si elle intègre d'autres critères que le seul volume vendu. Le texte vise par ailleurs le personnel, non l'intermédiaire lui-même.", "ref": "art. R. 519-25 C. mon. fin."}, {"th": "B", "kind": "open", "ask": "Un client vous demande de lui facturer des « frais d'étude » de 250 € à la signature du mandat, pour vous engager. Rédigez votre réponse.", "model": "Je ne peux pas, et cette interdiction ne dépend ni du montant ni de son intitulé. L'article L. 519-6 du code monétaire et financier interdit à toute personne qui apporte son concours à l'obtention ou à l'octroi d'un prêt d'argent de percevoir une somme représentative de provision, de commissions, de frais de recherche, de démarches, de constitution de dossier ou d'entremise quelconque, avant le versement effectif des fonds prêtés. La formule « ou d'entremise quelconque » ferme toute échappatoire par la dénomination : des frais d'étude en relèvent. Je ne peux pas davantage lui faire souscrire un effet de commerce payable plus tard, le second alinéa l'interdisant avant la remise des fonds et de la copie de l'acte. Je lui précise enfin que si l'opération n'aboutit pas, il ne me devra rien, quelle que soit la rédaction du mandat — et que l'article R. 519-26 m'impose précisément de lui rappeler ces termes.", "points": ["Refus fondé sur l'article L. 519-6", "« Ou d'entremise quelconque » : la dénomination est indifférente", "Pas davantage d'effet de commerce (second alinéa)", "Si l'opération n'aboutit pas, rien n'est dû", "R. 519-26 : obligation de rappeler ces termes au client"], "expl": "", "ref": "art. L. 519-6 et R. 519-26 C. mon. fin.", "minlen": 120}, {"th": "B", "kind": "open", "ask": "Expliquez pourquoi la rémunération commande le statut d'IOBSP, et où passe la frontière avec l'indicateur.", "model": "L'article L. 519-1 définit l'intermédiaire comme celui qui exerce, à titre habituel, contre une rémunération ou toute autre forme d'avantage économique, l'intermédiation en opérations de banque et en services de paiement, sans se porter ducroire, ou qui fournit un service de conseil au sens de l'article L. 519-1-1. La contrepartie est donc un critère du statut : celui qui intermédie à titre entièrement gratuit n'est pas IOBSP et n'est soumis à aucune des obligations du chapitre. L'article R. 519-5 précise que la rémunération s'entend de tout versement pécuniaire ou de toute autre forme d'avantage économique convenu et lié à la prestation, ce qui recouvre la rétrocession, la remise ou l'avantage en nature : on ne sort pas du statut en habillant sa rémunération. La frontière avec l'indicateur tient au mot « se limite » de l'article R. 519-2 : celui dont le rôle se limite à indiquer un établissement est exclu du statut et peut recevoir une commission d'apport ; dès qu'il présente, propose, aide à la conclusion ou accomplit des travaux préparatoires, il bascule dans le statut d'intermédiaire.", "points": ["L. 519-1 : exercice contre rémunération ou avantage économique", "Sans contrepartie, pas de statut ni d'obligations", "R. 519-5 : versement ou avantage convenu et lié à la prestation", "R. 519-2, 2° : l'indicateur, dont le rôle SE LIMITE à indiquer", "Commission d'apport possible ; bascule dès qu'il aide à conclure"], "expl": "", "ref": "art. L. 519-1, R. 519-2 et R. 519-5 C. mon. fin.", "minlen": 110}, {"th": "B", "kind": "open", "ask": "Quelle est la seule dérogation à l'article L. 519-6 ? Énoncez ses conditions et ce qu'elle n'autorise pas.", "model": "La seule dérogation figure à l'article L. 519-6-1, créé par l'ordonnance du 25 mars 2016 : par dérogation à l'article L. 519-6 et dans le cadre de la fourniture d'un service de conseil indépendant au sens de l'article L. 519-1-1, les intermédiaires peuvent percevoir une rémunération de leur client. Trois conditions s'y lisent : il faut un service de conseil au sens de l'article L. 519-1-1, lequel constitue une activité distincte de l'octroi de crédit et de l'intermédiation ; ce conseil doit être indépendant ; et la rémunération dérogatoire vient du client. L'article R. 519-26 encadre l'exercice : avant la conclusion du contrat de fourniture de ce service, l'intermédiaire indique par écrit ou sur un autre support durable le montant des frais que le client devra acquitter ou, s'il ne peut être déterminé avec certitude, les modalités de son calcul. Ce que la dérogation n'autorise pas, c'est de rebaptiser un honoraire d'intermédiation en conseil pour le facturer d'avance : le conseil indépendant est une prestation en elle-même, qui se paie même si aucun crédit n'est octroyé.", "points": ["L. 519-6-1, créé par l'ordonnance n° 2016-351 du 25 mars 2016", "Service de conseil au sens de L. 519-1-1, activité distincte", "Conseil indépendant, rémunération versée par le client", "R. 519-26, II : frais annoncés par écrit avant la conclusion", "N'autorise pas à rebaptiser un honoraire d'intermédiation"], "expl": "", "ref": "art. L. 519-6-1 et R. 519-26 C. mon. fin.", "minlen": 110}, {"th": "B", "kind": "open", "ask": "Le code traite les conflits d'intérêts par trois règles dispersées. Identifiez-les et expliquez la logique d'ensemble.", "model": "La première concerne le lien capitalistique : l'article R. 519-20 impose de communiquer toute participation, directe ou indirecte, supérieure à dix pour cent des droits de vote ou du capital, que l'intermédiaire détienne dans un établissement ou qu'un établissement détienne dans l'intermédiaire. La deuxième concerne l'exclusivité : le même article impose d'indiquer si l'intermédiaire est contractuellement tenu de travailler avec un ou plusieurs établissements, et de communiquer leur nom. La troisième concerne les objectifs de vente : l'article R. 519-25 dispose que, lorsque l'intermédiaire fournit un service de conseil au sens de l'article L. 519-1-1, la rémunération de son personnel au titre de ce service ne dépend pas exclusivement des objectifs de vente. La logique d'ensemble est claire : le code ne prétend pas supprimer les conflits d'intérêts, ce qui serait illusoire, mais il en organise la visibilité — le capital et l'exclusivité se déclarent, la rémunération perçue de la banque se chiffre — et, sur le seul terrain de la rémunération variable du personnel en situation de conseil, il en limite l'intensité.", "points": ["Le capital : participations > 10 %, dans les deux sens (R. 519-20)", "L'exclusivité : déclarée, avec le nom des établissements", "Les objectifs de vente : R. 519-25, « pas exclusivement »", "Le code ne supprime pas les conflits : il organise leur visibilité", "Sur un seul terrain, il en limite l'intensité"], "expl": "", "ref": "art. R. 519-20 et R. 519-25 C. mon. fin.", "minlen": 130}, {"th": "C", "kind": "qcm", "ask": "À qui le bénéfice des mesures de traitement du surendettement est-il ouvert ?", "options": ["À toute personne, physique ou morale, de bonne foi", "Aux personnes physiques de bonne foi", "Aux seuls salariés et retraités", "Aux personnes physiques, la bonne foi étant indifférente"], "correct": [1], "multi": false, "expl": "L'article L. 711-1 réserve le bénéfice aux personnes physiques de bonne foi. Une personne morale relève du droit des entreprises en difficulté, quelle que soit sa taille.", "ref": "art. L. 711-1 C. consom."}, {"th": "C", "kind": "qcm", "ask": "Comment la situation de surendettement est-elle caractérisée, dans la rédaction en vigueur ?", "options": ["Par l'impossibilité manifeste de faire face à l'ensemble de ses dettes non professionnelles exigibles et à échoir", "Par l'impossibilité manifeste de faire face à l'ensemble de ses dettes, professionnelles et non professionnelles, exigibles et à échoir", "Par un taux d'endettement supérieur à 50 %", "Par l'existence d'au moins trois incidents de remboursement"], "correct": [1], "multi": false, "expl": "C'est la rédaction issue de la loi n° 2022-172 du 14 février 2022, en vigueur le 16 février 2022. La première proposition correspond à l'état antérieur du droit : un support qui la retient est périmé.", "ref": "art. L. 711-1 C. consom."}, {"th": "C", "kind": "qcm", "ask": "Quels sont les effets de la décision de recevabilité ? (plusieurs réponses)", "options": ["Suspension et interdiction des procédures d'exécution contre les biens du débiteur", "Suspension des cessions de rémunération consenties", "Rétablissement des droits à l'aide personnalisée au logement", "Effacement immédiat des dettes"], "correct": [0, 1, 2], "multi": true, "expl": "La recevabilité gèle, elle n'efface pas. Les dettes subsistent ; l'effacement n'intervient qu'au stade du rétablissement personnel. Les dettes alimentaires échappent par ailleurs à la suspension.", "ref": "art. L. 722-2 et s. C. consom."}, {"th": "C", "kind": "qcm", "ask": "Quelle est la durée maximale de la suspension et de l'interdiction des procédures d'exécution ?", "options": ["Six mois", "Deux ans", "Cinq ans", "Sept ans"], "correct": [1], "multi": false, "expl": "Deux ans au maximum. À ne pas confondre avec les sept ans des mesures imposées : deux durées, deux objets, deux textes.", "ref": "art. L. 722-2 et s. C. consom."}, {"th": "C", "kind": "qcm", "ask": "Quelle est la durée maximale des mesures imposées par la commission ?", "options": ["Deux ans", "Cinq ans", "Sept ans, ou la moitié de la durée de remboursement restant à courir", "Dix ans"], "correct": [2], "multi": false, "expl": "Les mesures peuvent excéder cette durée lorsqu'elles concernent des prêts contractés pour l'achat de la résidence principale et permettent d'en éviter la cession, ou lorsqu'elles permettent de rembourser la totalité des dettes tout en évitant cette cession.", "ref": "art. L. 733-8 C. consom."}, {"th": "C", "kind": "open", "ask": "Énoncez la définition de l'article L. 711-1 et signalez ce qui a changé récemment.", "model": "Le bénéfice des mesures de traitement des situations de surendettement est ouvert aux personnes physiques de bonne foi. La situation de surendettement est caractérisée par l'impossibilité manifeste de faire face à l'ensemble de ses dettes, professionnelles et non professionnelles, exigibles et à échoir. Le texte ajoute que le seul fait d'être propriétaire de sa résidence principale, dont la valeur estimée à la date du dépôt est égale ou supérieure au montant des dettes, ne fait pas obstacle à cette caractérisation, et que l'impossibilité de faire face à un engagement de cautionner ou d'acquitter solidairement la dette d'un entrepreneur individuel ou d'une société caractérise également une situation de surendettement. Ce qui a changé récemment est l'inclusion des dettes professionnelles : jusqu'au 15 février 2022, l'article ne visait que les dettes non professionnelles. La loi du 14 février 2022, entrée en vigueur le 16 février 2022, a étendu la définition.", "points": ["Personnes physiques de bonne foi", "Impossibilité manifeste, dettes exigibles et à échoir", "Dettes professionnelles ET non professionnelles", "Résidence principale : pas d'obstacle · caution et solidarité incluses", "Extension par la loi du 14 février 2022, en vigueur le 16 février 2022"], "expl": "", "ref": "art. L. 711-1 C. consom.", "minlen": 120}, {"th": "C", "kind": "open", "ask": "Distinguez le plan conventionnel de redressement et les mesures imposées : nature, adoption et durée.", "model": "Le plan conventionnel de redressement relève de la phase amiable : la commission l'élabore avec le débiteur et ses principaux créanciers, et il suppose le consentement des parties. Il peut comporter des délais de paiement, des remises de dettes, des réductions ou suppressions de taux d'intérêt. Lorsque la commission constate que la situation du débiteur, sans être irrémédiablement compromise, ne permet pas de prévoir le remboursement de la totalité des dettes et que sa mission de conciliation paraît manifestement vouée à l'échec, elle en informe les parties, et le débiteur dispose de quinze jours pour saisir la commission aux fins de mesures imposées. Ces mesures, prévues aux articles L. 733-1, L. 733-4 et L. 733-7, sont décidées sans l'accord des créanciers : rééchelonnement ou report, imputation des paiements en priorité sur le capital, réduction du taux d'intérêt, suspension de l'exigibilité, effacement partiel dans les cas prévus. Elles ne peuvent excéder sept ans, ou la moitié de la durée de remboursement restant à courir, sauf lorsqu'elles portent sur des prêts finançant la résidence principale et permettent d'en éviter la cession. Depuis le 1er janvier 2018, elles ne sont plus homologuées par un juge.", "points": ["Plan conventionnel : phase amiable, accord des parties", "Échec de la conciliation · délai de 15 jours", "Mesures imposées : sans l'accord des créanciers, contenu", "Durée : 7 ans ou la moitié du restant à courir · exception résidence principale", "Plus d'homologation judiciaire depuis le 1er janvier 2018"], "expl": "", "ref": "art. L. 732-1, L. 732-4, L. 733-1 et s., L. 733-8 C. consom.", "minlen": 120}, {"th": "C", "kind": "open", "ask": "Un client dont les mesures imposées ont commencé il y a six mois vient solliciter un nouveau crédit à la consommation. Que faites-vous, et que lui dites-vous ?", "model": "Je consulte le fichier des incidents de remboursement, comme la loi m'y oblige avant tout octroi : son inscription y apparaîtra, la Banque de France l'ayant inscrit dès le dépôt de son dossier. Je l'informe surtout de ce qu'il ignore probablement : l'article L. 761-1 du code de la consommation prévoit qu'il peut être déchu du bénéfice de la procédure s'il aggrave son endettement en souscrivant de nouveaux emprunts sans l'accord de ses créanciers, de la commission ou du juge. Souscrire ce crédit l'exposerait donc à perdre d'un coup tout ce qu'il a obtenu — le rééchelonnement, la réduction de taux, la suspension des poursuites. Je lui indique que s'il a un besoin réel, la voie est de saisir la commission ou d'obtenir l'accord requis, non de contracter à son insu. Le lui dire relève de mon obligation d'explications adéquates et du devoir de mise en garde : c'est le protéger, et c'est aussi me protéger.", "points": ["Consultation obligatoire du FICP avant tout octroi", "Inscription intervenue dès le dépôt du dossier", "Article L. 761-1 : déchéance en cas d'aggravation sans accord", "Conséquence : perte du bénéfice de la procédure", "Rattachement aux explications adéquates et au devoir de mise en garde"], "expl": "", "ref": "art. L. 761-1 C. consom.", "minlen": 120}, {"th": "D", "kind": "qcm", "ask": "En quoi consiste la déchéance du droit aux intérêts ?", "options": ["La nullité du contrat de crédit", "Le prêteur est déchu en totalité ou dans la proportion fixée par le juge ; l'emprunteur n'est tenu qu'au capital", "Le remboursement immédiat du capital par l'emprunteur", "Une amende versée au Trésor public"], "correct": [1], "multi": false, "expl": "L'emprunteur reste tenu du capital, suivant l'échéancier prévu, et les intérêts déjà perçus sont restitués ou imputés sur le capital restant dû, avec intérêt au taux légal. Le contrat n'est pas anéanti : le professionnel est privé d'un droit.", "ref": "livre III, titre IV C. consom."}, {"th": "D", "kind": "qcm", "ask": "Que prévoit le nouvel article L. 340-1 du code de la consommation, applicable au 20 novembre 2026 ?", "options": ["La suppression des amendes administratives", "Le doublement du maximum de l'amende en cas de réitération du manquement dans un délai de deux ans", "Le triplement de l'amende pour les personnes morales", "Le plafonnement des amendes à 7 500 €"], "correct": [1], "multi": false, "expl": "Le délai de deux ans court à compter de la date à laquelle la première décision de sanction est devenue définitive. Le couple à retenir : réitération dans les deux ans, doublement du maximum.", "ref": "art. L. 340-1 C. consom."}, {"th": "D", "kind": "qcm", "ask": "Quelle peine sanctionne le défaut d'immatriculation au registre unique ?", "options": ["Six mois d'emprisonnement et 7 500 € d'amende", "Deux ans d'emprisonnement et 6 000 € d'amende", "Deux ans d'emprisonnement et 30 000 € d'amende", "Cinq ans d'emprisonnement et 75 000 € d'amende"], "correct": [1], "multi": false, "expl": "C'est l'article L. 546-4 du code monétaire et financier, qui vise les personnes physiques comme morales. À ne pas confondre avec l'article L. 571-15 et ses 30 000 €, qui sanctionne la méconnaissance des conditions d'exercice de l'article L. 519-2.", "ref": "art. L. 546-4 C. mon. fin."}, {"th": "D", "kind": "qcm", "ask": "Quel article fonde les sanctions disciplinaires prononcées contre un IOBSP ?", "options": ["L'article L. 612-39 du code monétaire et financier", "L'article L. 612-41 du code monétaire et financier", "L'article L. 341-1 du code de la consommation", "L'article R. 519-24 du code monétaire et financier"], "correct": [1], "multi": false, "expl": "L'article L. 612-39 vise les personnes soumises au contrôle de l'ACPR au sens du I de l'article L. 612-2, c'est-à-dire les établissements. Pour les intermédiaires, c'est l'article L. 612-41. Citer le mauvais texte coûte la question.", "ref": "art. L. 612-41 C. mon. fin."}, {"th": "D", "kind": "open", "ask": "Expliquez le mécanisme de la déchéance du droit aux intérêts et la logique probatoire qui la commande.", "model": "Le prêteur qui a manqué à certaines de ses obligations est déchu du droit aux intérêts, en totalité ou dans la proportion fixée par le juge, qui dispose donc d'un pouvoir de modulation. L'emprunteur n'est alors tenu qu'au seul remboursement du capital, suivant l'échéancier prévu, et les sommes déjà perçues au titre des intérêts sont restituées par le prêteur ou imputées sur le capital restant dû, avec intérêt au taux légal à compter du jour de leur versement. Sur un crédit de dix mille euros à sept pour cent sur cinq ans, ce sont environ mille huit cent quatre-vingts euros qui disparaissent. La logique probatoire est constante : les décisions ne reprochent pas au prêteur de n'avoir rien fait, elles constatent qu'il ne justifie pas l'avoir fait. La charge de la preuve pesant sur le professionnel, l'absence de trace produit le même effet que l'absence de diligence.", "points": ["Déchéance en totalité ou dans la proportion fixée par le juge", "L'emprunteur n'est tenu qu'au capital, selon l'échéancier", "Restitution ou imputation des intérêts perçus, au taux légal", "La charge de la preuve pèse sur le professionnel", "« Ne justifie pas » : l'absence de trace vaut absence de diligence"], "expl": "", "ref": "livre III, titre IV C. consom.", "minlen": 110}, {"th": "D", "kind": "open", "ask": "Distinguez les deux délits attachés au statut d'IOBSP : texte, infraction, peine et champ.", "model": "Le premier est prévu à l'article L. 546-4 du code monétaire et financier : il sanctionne la méconnaissance de l'obligation d'immatriculation au registre unique, et il est puni de deux ans d'emprisonnement et de six mille euros d'amende. Il vise les personnes physiques comme les personnes morales. Le second est prévu à l'article L. 571-15 : il sanctionne la méconnaissance des conditions d'exercice posées par l'article L. 519-2, et il est puni de deux ans d'emprisonnement et de trente mille euros d'amende. La doctrine relève que ce texte présente une autolimitation, puisqu'il n'envisage que le cas du prévenu personne physique : une société qui méconnaîtrait cette obligation n'entrerait pas dans ses prévisions, ce qui ne la met évidemment pas à l'abri des sanctions administratives et disciplinaires. On observera enfin que l'emprisonnement ferme est rare en droit pénal des affaires : ce qui frappe un professionnel, c'est l'amende, l'inscription au casier et la perte du droit d'exercer.", "points": ["L. 546-4 : défaut d'immatriculation, 2 ans et 6 000 €", "L. 546-4 vise les personnes physiques et morales", "L. 571-15 : conditions de l'article L. 519-2, 2 ans et 30 000 €", "L. 571-15 ne vise que le prévenu personne physique", "L'enjeu réel : l'amende, le casier, la perte du droit d'exercer"], "expl": "", "ref": "art. L. 546-4 et L. 571-15 C. mon. fin.", "minlen": 110}, {"th": "D", "kind": "open", "ask": "Un dossier révèle un défaut d'information précontractuelle, une plaquette non conforme et un collaborateur non immatriculé. Décrivez les suites possibles, régime par régime.", "model": "Quatre régimes peuvent être mobilisés, et ils se cumulent. Sur le terrain civil, le défaut d'information précontractuelle expose le prêteur à la déchéance du droit aux intérêts, prononcée par le juge en totalité ou dans la proportion qu'il fixe : l'emprunteur ne serait alors tenu qu'au remboursement du capital, et les intérêts déjà versés seraient restitués ou imputés sur le capital restant dû, avec intérêt au taux légal. Sur le terrain administratif, les manquements aux obligations d'information exposent à une amende administrative prononcée par la DGCCRF après procédure contradictoire, dont le maximum sera doublé en cas de réitération dans les deux ans à compter du 20 novembre 2026. Sur le terrain pénal, le collaborateur exerçant sans immatriculation encourt, au titre de l'article L. 546-4, deux ans d'emprisonnement et six mille euros d'amende. Sur le terrain disciplinaire enfin, la plaquette non conforme à l'article R. 519-24 et les manquements aux règles de bonne conduite exposent, au titre de l'article L. 612-41, à un avertissement, un blâme, une interdiction d'effectuer certaines opérations, voire à la radiation du registre — décision qui sera publiée.", "points": ["Civil : déchéance du droit aux intérêts, prononcée par le juge", "Administratif : amende de la DGCCRF, doublée en cas de réitération", "Pénal : L. 546-4, deux ans et 6 000 €", "Disciplinaire : L. 612-41, de l'avertissement à la radiation", "Les quatre régimes se cumulent"], "expl": "", "ref": "livre III C. consom., art. L. 546-4 et L. 612-41 C. mon. fin.", "minlen": 120}, {"th": "E", "kind": "qcm", "ask": "Quel est le rôle de l'ORIAS ?", "options": ["Contrôler l'activité quotidienne des intermédiaires", "Tenir le registre unique, vérifier les conditions d'accès et publier", "Prononcer les sanctions disciplinaires", "Agréer les associations professionnelles"], "correct": [1], "multi": false, "expl": "L'ORIAS tient une porte d'entrée. Le contrôle de l'activité et la sanction disciplinaire relèvent de l'ACPR, qui agrée également les associations professionnelles.", "ref": "art. L. 546-1 C. mon. fin."}, {"th": "E", "kind": "qcm", "ask": "Qui doit adhérer à une association professionnelle agréée ?", "options": ["Tous les IOBSP", "Les courtiers en opérations de banque et en services de paiement et leurs mandataires", "Les seuls mandataires exclusifs", "Les établissements de crédit"], "correct": [1], "multi": false, "expl": "C'est l'apport de la loi n° 2021-402 du 8 avril 2021. L'adhésion conditionne l'immatriculation à l'ORIAS depuis le 1er avril 2022, et le dispositif a été déclaré conforme à la Constitution par la décision n° 2022-1015 QPC du 21 octobre 2022. Les mandataires d'établissements ne sont pas concernés.", "ref": "loi n° 2021-402 et art. L. 519-11 C. mon. fin."}, {"th": "E", "kind": "qcm", "ask": "L'arrêté du 3 novembre 2014 s'applique-t-il directement aux IOBSP ?", "options": ["Oui, à tous les professionnels du secteur bancaire", "Non : son article 1er vise les établissements, non les intermédiaires", "Oui, aux seuls courtiers", "Oui, au-delà d'un certain effectif"], "correct": [1], "multi": false, "expl": "C'est le point que la plupart des supports présentent à l'envers. L'arrêté vise les établissements de crédit, sociétés de financement, entreprises d'investissement, établissements de paiement et de monnaie électronique. L'IOBSP n'y figure pas.", "ref": "arrêté du 3 novembre 2014, art. 1er"}, {"th": "E", "kind": "qcm", "ask": "Quels sont les trois niveaux du contrôle interne au sens de l'article 12 de l'arrêté ?", "options": ["ACPR, DGCCRF, ORIAS", "Les opérationnels eux-mêmes · des personnes distinctes vérifiant la conformité · une fonction indépendante exerçant le contrôle périodique", "Contrôle a priori, a posteriori et aléatoire", "Direction, conformité, audit externe"], "correct": [1], "multi": false, "expl": "Le contrôle de l'ACPR est externe : il n'est pas un niveau du contrôle interne. La logique des trois niveaux : celui qui fait ne peut pas être le seul à vérifier, et celui qui vérifie au quotidien ne peut pas être le seul à évaluer le dispositif.", "ref": "arrêté du 3 novembre 2014, art. 12"}, {"th": "E", "kind": "open", "ask": "Distinguez les rôles de l'ORIAS, de l'ACPR et de la DGCCRF.", "model": "L'ORIAS tient le registre unique prévu à l'article L. 546-1 du code monétaire et financier : il immatricule les intermédiaires, vérifie que les conditions d'accès sont réunies et publie un registre consultable par tous. Il n'exerce aucun contrôle de l'activité quotidienne et ne prononce aucune sanction disciplinaire. L'ACPR, dont le champ figure à l'article L. 612-2, contrôle les établissements au titre du I et peut assujettir à son contrôle tout intermédiaire au titre du II ; sa commission des sanctions prononce les sanctions disciplinaires de l'article L. 612-41, jusqu'à la radiation du registre. Elle agrée en outre les associations professionnelles et peut leur retirer cet agrément. La DGCCRF, enfin, contrôle le respect du code de la consommation — publicités, information précontractuelle, mentions obligatoires, pratiques commerciales — et prononce les amendes administratives. Les deux dernières peuvent d'ailleurs s'intéresser au même document, chacune sous l'angle de son propre code.", "points": ["ORIAS : registre unique, immatriculation, publication · ni contrôle ni sanction", "ACPR : L. 612-2, contrôle des établissements et des intermédiaires", "ACPR : sanctions de l'article L. 612-41, agrément des associations", "DGCCRF : code de la consommation, amendes administratives", "Cumul possible sur un même document"], "expl": "", "ref": "art. L. 546-1, L. 612-2 et L. 612-41 C. mon. fin.", "minlen": 110}, {"th": "E", "kind": "open", "ask": "Quelles sont les missions d'une association professionnelle agréée, et quel est son propre statut ?", "model": "L'association exerce deux séries de missions. Des missions de vérification d'abord : elle vérifie les conditions d'accès et d'exercice de l'activité de ses adhérents ainsi que leur respect des exigences professionnelles — honorabilité et capacité professionnelle, assurance de responsabilité civile professionnelle, garantie financière, formation continue. Des missions d'accompagnement ensuite, dont la mise à disposition d'un service de médiation. Quant à son propre statut, elle est agréée par l'Autorité de contrôle prudentiel et de résolution, qui vérifie sa représentativité, la compétence et l'honorabilité de ses représentants légaux et de ses administrateurs, l'impartialité de sa gouvernance appréciée au regard de ses procédures écrites, ainsi que son aptitude à assurer l'exercice et la permanence de ses missions au travers de moyens matériels et humains adaptés. L'ACPR peut lui retirer cet agrément lorsqu'elle ne satisfait plus aux conditions auxquelles il était subordonné. Enfin, ses représentants et personnels sont tenus au secret professionnel, mais ce secret n'est opposable ni à l'ORIAS ni à l'ACPR.", "points": ["Vérification : honorabilité, capacité, RC professionnelle, garantie financière, formation continue", "Accompagnement : service de médiation", "Agréée par l'ACPR : représentativité, compétence, honorabilité, impartialité, aptitude", "L'ACPR peut retirer l'agrément", "Secret professionnel non opposable à l'ORIAS ni à l'ACPR"], "expl": "", "ref": "art. L. 519-11 et s. et R. 519-13 C. mon. fin.", "minlen": 120}, {"th": "E", "kind": "open", "ask": "Un stagiaire affirme que l'IOBSP est soumis à l'arrêté du 3 novembre 2014. Corrigez-le et expliquez par quel chemin cet arrêté l'atteint tout de même.", "model": "L'affirmation est inexacte. L'intitulé de l'arrêté vise le contrôle interne des entreprises du secteur de la banque, des services de paiement et des services d'investissement soumises au contrôle de l'ACPR, et son article premier énumère les entreprises assujetties : établissements de crédit, sociétés de financement, entreprises d'investissement, établissements de paiement et établissements de monnaie électronique. L'intermédiaire en opérations de banque n'y figure pas : il n'est pas assujetti. Cet arrêté l'atteint néanmoins par un chemin indirect, et c'est la position ACPR 2013-P-01 qui fait le pont. L'arrêté impose en effet aux établissements assujettis d'encadrer les prestations de services essentielles qu'ils externalisent, aux termes des points q et r de son article 10. La position retient que le mandataire, qui agit de manière durable et habituelle pour le compte d'un établissement, entre dans ce périmètre : l'établissement doit donc l'encadrer et le contrôler. Le courtier, mandaté par le client, n'y entre pas, mais les opérations conclues par son intermédiaire relèvent néanmoins du dispositif de contrôle interne de l'établissement. La formule juste est donc la suivante : l'arrêté ne lui est pas applicable, mais il l'atteint, parce qu'il s'impose à son partenaire.", "points": ["L'arrêté vise les établissements, pas les IOBSP — article 1er", "Le pont : la position ACPR 2013-P-01", "Externalisation de prestations de services essentielles, art. 10 q et r", "Le mandataire y entre, le courtier non", "Mais les opérations du courtier relèvent du dispositif de l'établissement", "Formule : il ne lui est pas applicable, mais il l'atteint"], "expl": "", "ref": "arrêté du 3 novembre 2014 et position ACPR 2013-P-01", "minlen": 130}, {"th": "E", "kind": "open", "ask": "Décrivez ce qu'un contrôle regarde dans un cabinet, dans l'ordre, et dites pourquoi cet ordre est celui-là.", "model": "Un contrôle commence par ce qui est visible sans rien demander : les supports. Publicités, plaquettes, site internet, courriels et correspondances, examinés au regard de l'article R. 519-24, qui impose le nom ou la dénomination sociale, l'adresse professionnelle, le numéro d'immatriculation à l'ORIAS et la catégorie. C'est le premier constat parce qu'il ne suppose aucune investigation. Vient ensuite le statut : l'immatriculation du cabinet et de ses collaborateurs, la catégorie, l'honorabilité, la capacité professionnelle, l'assurance de responsabilité civile professionnelle et, le cas échéant, la garantie financière. Puis les dossiers : recueil d'informations, explications, mise en garde, formalisation et conservation, c'est-à-dire la traçabilité. Et enfin la rémunération : ce qui a été perçu, de qui, et surtout quand, au regard de l'article L. 519-6. Cet ordre va du plus facile à constater au plus long à vérifier — et cette liste n'est rien d'autre que le sommaire de la journée : le contrôle ne vérifie que ce que nous avons étudié.", "points": ["1. Les supports, au regard de l'article R. 519-24 — visible sans investigation", "2. Le statut : immatriculation du cabinet ET des collaborateurs, RC pro", "3. Les dossiers : recueil, explications, mise en garde, traçabilité", "4. La rémunération : de qui, et surtout quand (L. 519-6)", "L'ordre va du plus facile à constater au plus long à vérifier"], "expl": "", "ref": "art. R. 519-24, R. 519-23 et L. 519-6 C. mon. fin.", "minlen": 110}], "HAS_THEMES": true, "PASS": 70, "PASS_OK": "<b>Seuil atteint.</b> Vous êtes au niveau attendu sur les questions à choix de la journée 4.<br><br>Deux points de vigilance malgré tout. D'une part, le pourcentage ci-dessus ne porte que sur les questions à choix : reprenez vos 18 rédactions et confrontez-les point par point aux réponses attendues affichées sous chaque énoncé — c'est là que se joue la moitié de l'épreuve. D'autre part, consultez le <b>bilan par thème</b> : un score global satisfaisant peut masquer un module faible.<br><br><b>Format de l'épreuve réelle :</b> <b>55 questions de type QCM</b> et <b>45 questions ouvertes</b>. <b>70 % de réussite</b> sont exigés pour obtenir l'examen.<br><br>Téléchargez l'attestation et déposez-la dans l'activité 360Learning.", "PASS_KO": "<b>Seuil de 70 % non atteint.</b> Ce n'est pas un échec : c'est exactement l'information dont vous aviez besoin avant l'épreuve.<br><br><b>Ce que nous vous invitons à faire, dans cet ordre :</b><ol style='margin:8px 0 0;padding-left:22px'><li>Ouvrez le <b>bilan par thème</b> ci-dessous : il désigne précisément les modules à reprendre.</li><li><b>Relisez les fiches mémo</b> des modules concernés. Elles ont été conçues pour cela : chaque notion y tient en un tableau, avec les pièges signalés et la méthode d'examen. Une relecture attentive des fiches mémo vaut mieux qu'un nouveau visionnage des vidéos.</li><li>Reprenez les <b>exemples commentés</b> des mêmes modules : ils appliquent les règles à un cas concret, ce qui les ancre bien plus durablement qu'une définition.</li><li>Refaites les <b>exercices d'entraînement</b>, qui ne sont pas notés et restent rejouables autant de fois que vous le souhaitez.</li><li>Repassez ensuite cette évaluation.</li></ol><br>Relisez également vos rédactions en les confrontant aux réponses attendues : sur l'épreuve, les questions ouvertes pèsent presque autant que les questions à choix.<br><br><b>Format de l'épreuve réelle :</b> <b>55 questions de type QCM</b> et <b>45 questions ouvertes</b>. <b>70 % de réussite</b> sont exigés pour obtenir l'examen.<br><br>Déposez malgré tout votre attestation dans l'activité 360Learning : votre formateur verra où vous accrochez et pourra vous accompagner.", "PDF": {"header": "TMK PERFORMANCES · IOBSP NIVEAU 2 — BLOC 2 · JOURNÉE 4 · ÉVALUATION GLOBALE", "att_title": "Attestation — Évaluation globale de la journée 4", "att_sub": "Règles de bonne conduite et contrôles", "footer": "TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A", "fname": "Attestation_J4_Evaluation_globale"}};
+const THEME_INFO = CFG.THEME_INFO, THEME_ORDER = CFG.THEME_ORDER;
+const QUESTIONS = CFG.QUESTIONS, TOTAL = QUESTIONS.length, HAS_THEMES = CFG.HAS_THEMES;
+const IS_OPEN = (c)=>c.kind==="open";
+const QCM_N = QUESTIONS.filter(c=>!IS_OPEN(c)).length;
+const OPEN_N = TOTAL - QCM_N;
+const PASS = CFG.PASS, PASS_OK = CFG.PASS_OK, PASS_KO = CFG.PASS_KO;
+const PDF = CFG.PDF;
+
+const state = { nom:"", prenom:"", answers:{}, validated:false, score:0, pdfGenerated:false, dateQuiz:null };
+
+document.getElementById("nom").addEventListener("input", checkIdentity);
+document.getElementById("prenom").addEventListener("input", checkIdentity);
+function checkIdentity(){const n=document.getElementById("nom").value.trim(),p=document.getElementById("prenom").value.trim();document.getElementById("btn-start").disabled=!(n&&p);}
+
+function startQuiz(){
+  state.nom=document.getElementById("nom").value.trim().toUpperCase();
+  let p=document.getElementById("prenom").value.trim();
+  state.prenom=p.charAt(0).toUpperCase()+p.slice(1).toLowerCase();
+  state.dateQuiz=new Date();
+  const full=state.prenom+" "+state.nom;
+  document.getElementById("stagiaire-name").textContent=full;
+  document.getElementById("stagiaire-name-2").textContent=full;
+  const d=state.dateQuiz.toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"});
+  document.getElementById("date-quiz").textContent=d; document.getElementById("date-quiz-2").textContent=d;
+  document.getElementById("screen-identity").style.display="none";
+  document.getElementById("screen-quiz").style.display="block";
+  if(!HAS_THEMES) document.getElementById("recap-block").style.display="none";
+  render();
+}
+
+function themeTag(c){
+  if(!c.th || !THEME_INFO[c.th]) return "";
+  return `<span class="theme-tag">${c.th} · ${THEME_INFO[c.th].label}</span>`;
+}
+
+function render(){
+  const qcm=document.getElementById("qcm"); qcm.innerHTML="";
+  QUESTIONS.forEach((c,i)=>{
+    const tag=themeTag(c);
+    let control;
+    if(IS_OPEN(c)){
+      const prev=state.answers[i]||"";
+      control=`<div class="open-tag">Question ouverte</div><textarea class="oa" data-q="${i}" rows="4" placeholder="Rédigez votre réponse, comme à l'examen — en phrases complètes.">${prev}</textarea><div class="oa-hint">Réponse attendue : ${c.minlen} caractères minimum. La réponse attendue s'affichera après validation : c'est à vous de confronter la vôtre.</div>`;
+    } else if(c.multi){
+      let boxes="";
+      c.options.forEach((o,oi)=>{boxes+=`<label data-opt="${oi}"><input type="checkbox" data-q="${i}" value="${oi}"><span>${o}</span></label>`;});
+      control=`<div class="multi-tag">Plusieurs réponses</div><div class="checks" data-q="${i}">${boxes}</div>`;
+    } else {
+      let opts='<option value="">— choisir une réponse —</option>';
+      c.options.forEach((o,oi)=>opts+=`<option value="${oi}">${o}</option>`);
+      control=`<select class="cs" data-q="${i}">${opts}</select>`;
+    }
+    qcm.innerHTML+=`<div class="cq"><div class="ask"><span class="qn">${i+1}</span><span>${c.ask}${tag}</span></div>${control}<div class="cfb" id="cfb-${i}"></div></div>`;
+  });
+  document.querySelectorAll("select.cs").forEach(s=>s.addEventListener("change",onSelect));
+  document.querySelectorAll(".checks input").forEach(s=>s.addEventListener("change",onCheck));
+  document.querySelectorAll("textarea.oa").forEach(s=>s.addEventListener("input",onOpen));
+  update();
+}
+
+function onSelect(e){ if(state.validated)return; const i=+e.currentTarget.dataset.q,v=e.currentTarget.value; if(v==="") delete state.answers[i]; else state.answers[i]=+v; update(); }
+function onCheck(e){
+  if(state.validated)return; const i=+e.currentTarget.dataset.q;
+  const checked=[...document.querySelectorAll(`.checks input[data-q="${i}"]:checked`)].map(x=>+x.value);
+  if(checked.length===0) delete state.answers[i]; else state.answers[i]=checked.sort((a,b)=>a-b);
+  update();
+}
+
+function onOpen(e){
+  if(state.validated)return; const i=+e.currentTarget.dataset.q, v=e.currentTarget.value.trim();
+  if(v.length < QUESTIONS[i].minlen) delete state.answers[i]; else state.answers[i]=e.currentTarget.value.trim();
+  update();
+}
+
+function update(){
+  const n=Object.keys(state.answers).length;
+  document.getElementById("fill").style.width=(n/TOTAL*100)+"%";
+  document.getElementById("plabel").textContent=n+" / "+TOTAL+" répondu"+(n>1?"es":"");
+  document.getElementById("btn-validate").disabled=(n!==TOTAL);
+}
+
+function isCorrect(c, ans){
+  if(IS_OPEN(c)) return null;          // non notée automatiquement
+  if(ans==null) return false;
+  if(c.multi){
+    const a=[...ans].sort((x,y)=>x-y).join(","), g=[...c.correct].sort((x,y)=>x-y).join(",");
+    return a===g;
+  }
+  return ans===c.correct[0];
+}
+function answerLabel(c, ans){
+  if(ans==null) return "—";
+  if(c.multi) return ans.map(i=>c.options[i]).join(" ; ");
+  return c.options[ans];
+}
+function correctLabel(c){
+  return c.correct.map(i=>c.options[i]).join(" ; ");
+}
+
+function themeStats(){
+  const st={}; THEME_ORDER.forEach(t=>st[t]={ok:0,total:0});
+  QUESTIONS.forEach((c,i)=>{ if(IS_OPEN(c)||!st[c.th])return; st[c.th].total++; if(isCorrect(c,state.answers[i])) st[c.th].ok++; });
+  return st;
+}
+
+function validateQuiz(){
+  if(state.validated)return; state.validated=true;
+  let score=0;
+  QUESTIONS.forEach((c,i)=>{
+    const ans=state.answers[i], ok=isCorrect(c,ans); if(ok)score++;
+    if(IS_OPEN(c)){
+      const ta=document.querySelector(`textarea.oa[data-q="${i}"]`); ta.disabled=true;
+      const pts=(c.points&&c.points.length)?`<ul>${c.points.map(x=>`<li>${x}</li>`).join("")}</ul>`:"";
+      const rf=c.ref?`<p class="ref">${c.ref}</p>`:"";
+      const f0=document.getElementById("cfb-"+i);
+      f0.className="cfb good";
+      f0.innerHTML=`<div class="model"><h5>La réponse attendue</h5><p>${c.model}</p>${pts}${rf}<p class="note">Cette question n'est pas notée automatiquement : confrontez votre rédaction à la réponse attendue. Votre texte et la réponse attendue figurent tous deux dans votre attestation PDF.</p></div>`;
+      requestAnimationFrame(()=>f0.classList.add("show"));
+      return;
+    }
+    if(c.multi){
+      const cont=document.querySelector(`.checks[data-q="${i}"]`);
+      cont.querySelectorAll("input").forEach(x=>x.disabled=true);
+      c.correct.forEach(g=>cont.querySelector(`label[data-opt="${g}"]`).classList.add("ok"));
+      (ans||[]).forEach(a=>{ if(!c.correct.includes(a)) cont.querySelector(`label[data-opt="${a}"]`).classList.add("ko"); });
+    } else {
+      const sel=document.querySelector(`select.cs[data-q="${i}"]`); sel.disabled=true;
+      sel.classList.add(ok?"ok":"ko");
+    }
+    const f=document.getElementById("cfb-"+i);
+    f.className="cfb "+(ok?"good":"bad");
+    const vd=ok?"Exact.":((c.multi?"Bonnes réponses : ":"Bonne réponse : ")+correctLabel(c)+".");
+    const refLine=c.ref?`<br><span class="ref">${c.ref}</span>`:"";
+    f.innerHTML=`<span class="vd">${vd}</span> ${c.expl}${refLine}`;
+    requestAnimationFrame(()=>f.classList.add("show"));
+  });
+  state.score=score;
+  document.getElementById("score").textContent=score;
+  document.getElementById("btn-validate").disabled=true;
+  generatePDF();
+  showResults();
+}
+
+function showResults(){
+  const pct=Math.round(state.score/QCM_N*100);
+  document.getElementById("screen-result").style.display="block";
+  document.getElementById("score-value").textContent=state.score+"/"+QCM_N;
+  const sl=document.getElementById("score-label"); if(sl) sl.textContent = OPEN_N ? "questions à choix" : "questions";
+  const c=document.getElementById("score-circle"),m=document.getElementById("result-message"),d=document.getElementById("result-detail");
+  const suffix = OPEN_N ? " Vos "+OPEN_N+" question"+(OPEN_N>1?"s":"")+" ouverte"+(OPEN_N>1?"s ne sont":" n'est")+" pas notée"+(OPEN_N>1?"s":"")+" : confrontez votre rédaction à la réponse attendue, affichée sous chacune." : "";
+  c.className="score-circle";
+  if(PASS){
+    const ok = pct>=PASS;
+    c.classList.add(ok?(pct>=90?"excellent":"good"):(pct>=50?"average":"poor"));
+    m.textContent = ok ? "Objectif atteint" : "Objectif non atteint";
+    d.textContent = (ok?"Vous êtes au-dessus du seuil de "+PASS+" %.":"Vous êtes en dessous du seuil de "+PASS+" %.")+suffix;
+    const b=document.getElementById("pass-banner");
+    b.className="pass-banner "+(ok?"ok":"ko");
+    b.innerHTML = ok
+      ? `<b>Réussite — ${pct} % de bonnes réponses</b>${PASS_OK||"Vous avez atteint le seuil de "+PASS+" %. Les acquis de la journée sont consolidés : vous pouvez aborder la suite du parcours."}`
+      : `<b>Seuil non atteint — ${pct} % de bonnes réponses</b>${PASS_KO||"Le seuil de réussite est fixé à "+PASS+" %. Reprenez les fiches mémo et les séquences des thèmes en rouge, puis <strong>refaites ce QCM afin de vous entraîner</strong> : c'est en le repassant que les automatismes s'installent."}`;
+    b.style.display="block";
+  }
+  else if(pct>=90){c.classList.add("excellent");m.textContent="Évaluation validée — Excellent !";d.textContent="Vous maîtrisez l'ensemble des notions du module."+suffix;}
+  else if(pct>=70){c.classList.add("good");m.textContent="Évaluation validée";d.textContent="Bon niveau global. Le détail commenté de vos réponses figure ci-dessus."+suffix;}
+  else if(pct>=50){c.classList.add("average");m.textContent="Presque — à consolider";d.textContent="Acquis partiels. Le détail commenté de chaque réponse figure ci-dessus."+suffix;}
+  else{c.classList.add("poor");m.textContent="À retravailler";d.textContent="Le détail commenté reprend la bonne réponse et l'explication de chaque question."+suffix;}
+
+  if(HAS_THEMES){
+    const st=themeStats(); let html="";
+    THEME_ORDER.forEach(t=>{
+      const s=st[t]; if(!s||s.total===0) return;
+      const full=(s.ok===s.total);
+      const color=full?"var(--ok)":(s.ok===0?"var(--ko)":"var(--amber)");
+      html+=`<div class="recap-row"><span class="dot" style="background:${color}"></span><span class="lab">${t} · ${THEME_INFO[t].label}</span><span class="sc">${s.ok} / ${s.total}</span></div>`;
+    });
+    document.getElementById("recap-list").innerHTML=html;
+  }
+  const np=document.getElementById("note-pdf");
+  if(state.pdfGenerated){np.textContent="✓ Votre attestation PDF a été générée et téléchargée pour cette session. Vous pouvez refaire l'évaluation, mais aucun nouveau PDF ne sera généré.";np.style.display="block";}
+  document.getElementById("screen-result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function restartQuiz(){
+  state.answers={};state.validated=false;state.score=0;state.dateQuiz=new Date();
+  const d=state.dateQuiz.toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"});
+  document.getElementById("date-quiz").textContent=d;document.getElementById("date-quiz-2").textContent=d;
+  document.getElementById("score").textContent="—";
+  const bv=document.getElementById("btn-validate");
+  if(state.pdfGenerated) bv.textContent="Valider l'évaluation";
+  document.getElementById("note-pdf").style.display="none";
+  const pb=document.getElementById("pass-banner"); if(pb) pb.style.display="none";
+  document.getElementById("screen-result").style.display="none";
+  render(); window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ───────── PDF (attestation) ───────── */
+function generatePDF(){
+  if(state.pdfGenerated)return;
+  if(!window.jspdf||!window.jspdf.jsPDF){return;}
+  const { jsPDF }=window.jspdf;
+  const doc=new jsPDF({unit:"mm",format:"a4"});
+  const pageW=doc.internal.pageSize.getWidth(), pageH=doc.internal.pageSize.getHeight();
+  const margin=18; let y=0;
+  const NAVY=[22,36,59],BLUE=[31,78,121],OKC=[47,122,79],KOC=[178,59,59],AMB=[181,133,42];
+  const footer=()=>{const tp=doc.internal.getNumberOfPages();for(let i=1;i<=tp;i++){doc.setPage(i);doc.setFont("helvetica","italic");doc.setFontSize(8);doc.setTextColor(150,150,150);doc.text(`Page ${i} / ${tp}  —  ${PDF.footer}`,pageW/2,pageH-8,{align:"center"});}};
+  const ensure=(h)=>{if(y+h>pageH-18){doc.addPage();y=margin;}};
+
+  doc.setFillColor(...NAVY);doc.rect(0,0,pageW,38,"F");
+  doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(9);
+  doc.text(PDF.header,margin,13);
+  doc.setFontSize(15);doc.text(PDF.att_title,margin,24);
+  doc.setFont("helvetica","normal");doc.setFontSize(10);
+  doc.text(PDF.att_sub,margin,32);
+  y=50;
+
+  doc.setFillColor(239,234,223);doc.rect(margin,y,pageW-2*margin,26,"F");
+  doc.setTextColor(...BLUE);doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("Stagiaire",margin+4,y+7);
+  doc.setFont("helvetica","normal");doc.setTextColor(40,40,40);doc.setFontSize(12);doc.text(`${state.prenom} ${state.nom}`,margin+4,y+15);
+  doc.setFontSize(9);doc.setTextColor(100,100,100);
+  const dS=state.dateQuiz.toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"});
+  const tS=state.dateQuiz.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+  doc.text(`Évaluation réalisée le ${dS} à ${tS}`,margin+4,y+22);
+  y+=36;
+
+  const pct=Math.round(state.score/QCM_N*100);
+  let col=KOC,lab="À retravailler";
+  if(PASS){ const ok=pct>=PASS; col=ok?OKC:AMB; lab=ok?"Réussite":"Seuil non atteint"; }
+  else if(pct>=90){col=OKC;lab="Excellent";}else if(pct>=70){col=BLUE;lab="Validé";}else if(pct>=50){col=AMB;lab="À consolider";}
+  doc.setFillColor(...col);doc.rect(margin,y,pageW-2*margin,28,"F");
+  doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(22);doc.text(`${state.score} / ${QCM_N}`,margin+6,y+13);
+  doc.setFontSize(11);doc.text(`(${pct}%)  —  questions à choix`,margin+6,y+22);
+  doc.setFontSize(13);doc.text(lab,pageW-margin-6,y+17,{align:"right"});
+  y+=34;
+
+  if(PASS){
+    const ok=pct>=PASS;
+    const msg = ok ? `Seuil de reussite : ${PASS} %. Objectif atteint.`
+                   : `Seuil de reussite : ${PASS} %. Objectif non atteint : refaites ce QCM afin de vous entrainer.`;
+    doc.setFont("helvetica","italic");doc.setFontSize(9);doc.setTextColor(...(ok?OKC:AMB));
+    doc.text(msg,margin,y+2); y+=8;
+  }
+  if(OPEN_N){
+    doc.setFont("helvetica","italic");doc.setFontSize(8.5);doc.setTextColor(120,120,120);
+    doc.text(`${OPEN_N} question(s) ouverte(s) : non notees automatiquement — voir la section dediee en fin de document.`,margin,y+2);
+    y+=8;
+  }
+  y+=2;
+
+  if(HAS_THEMES){
+    const st=themeStats();
+    doc.setFillColor(...NAVY);doc.rect(margin,y,pageW-2*margin,9,"F");
+    doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("Bilan par thème",margin+4,y+6.2);y+=12;
+    THEME_ORDER.forEach(t=>{
+      const s=st[t]; if(!s||s.total===0) return;
+      const full=(s.ok===s.total); const cc=full?OKC:(s.ok===0?KOC:AMB);
+      ensure(7);
+      doc.setFillColor(...cc);doc.circle(margin+3,y-0.5,1.4,"F");
+      doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(55,55,55);
+      doc.text(`${t} · ${THEME_INFO[t].label}`,margin+8,y);
+      doc.setFont("helvetica","bold");doc.text(`${s.ok} / ${s.total}`,margin+92,y);
+      y+=6.5;
+    });
+    y+=4;
+  }
+
+  doc.setFillColor(...NAVY);doc.rect(margin,y,pageW-2*margin,9,"F");
+  doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("Détail des réponses",margin+4,y+6.2);
+  doc.setFontSize(9);doc.text(`${QCM_N} question${QCM_N>1?"s":""} à choix`,pageW-margin-4,y+6.2,{align:"right"});y+=12;
+
+  QUESTIONS.forEach((c,i)=>{
+    if(IS_OPEN(c)) return;
+    const ans=state.answers[i], ok=isCorrect(c,ans);
+    const head=(c.th?`[${c.th}] `:"")+c.ask;
+    const qLines=doc.splitTextToSize(`${i+1}. ${head}`,pageW-2*margin-16);
+    const yLines=doc.splitTextToSize(`Votre réponse : ${answerLabel(c,ans)}`,pageW-2*margin-10);
+    const gLines=doc.splitTextToSize(`${c.multi?"Bonnes réponses":"Bonne réponse"} : ${correctLabel(c)}`,pageW-2*margin-10);
+    const eLines=doc.splitTextToSize(c.expl+(c.ref?"  ("+c.ref+")":""),pageW-2*margin-10);
+    const h=6+qLines.length*4+4+yLines.length*4+gLines.length*4+4+eLines.length*4+6;
+    ensure(h);
+    doc.setFillColor(ok?OKC[0]:KOC[0],ok?OKC[1]:KOC[1],ok?OKC[2]:KOC[2]);doc.rect(margin,y,2,h-3,"F");
+    doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.setTextColor(ok?OKC[0]:KOC[0],ok?OKC[1]:KOC[1],ok?OKC[2]:KOC[2]);doc.text(ok?"[OK]":"[X]",margin+5,y+5);
+    doc.setTextColor(55,55,55);doc.text(qLines,margin+16,y+5);
+    let yy=y+5+qLines.length*4+2;
+    doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(100,100,100);doc.text(yLines,margin+5,yy);yy+=yLines.length*4;
+    doc.setTextColor(40,100,60);doc.text(gLines,margin+5,yy);yy+=gLines.length*4+1;
+    doc.setFont("helvetica","italic");doc.setFontSize(8.5);doc.setTextColor(90,90,90);doc.text(eLines,margin+5,yy);
+    y+=h;
+  });
+
+  if(OPEN_N){
+    ensure(20);
+    doc.setFillColor(...NAVY);doc.rect(margin,y,pageW-2*margin,9,"F");
+    doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(11);doc.text("Questions ouvertes — votre rédaction et la réponse attendue",margin+4,y+6.2);
+    doc.setFontSize(9);doc.text(`${OPEN_N} question${OPEN_N>1?"s":""}`,pageW-margin-4,y+6.2,{align:"right"});y+=12;
+    doc.setFont("helvetica","italic");doc.setFontSize(8.5);doc.setTextColor(120,120,120);
+    const iL=doc.splitTextToSize("Ces questions ne sont pas notees automatiquement : aucune correction de texte libre ne serait fiable. Confrontez votre redaction a la reponse attendue, et sollicitez votre referent pedagogique en cas de doute.",pageW-2*margin);
+    doc.text(iL,margin,y); y+=iL.length*4+4;
+
+    let n=0;
+    QUESTIONS.forEach((c,i)=>{
+      if(!IS_OPEN(c)) return; n++;
+      const mine=(state.answers[i]||"— non renseignée —");
+      const qLines=doc.splitTextToSize(`${n}. ${(c.th?`[${c.th}] `:"")+c.ask}`,pageW-2*margin-10);
+      const aLines=doc.splitTextToSize(mine,pageW-2*margin-14);
+      const mLines=doc.splitTextToSize(c.model,pageW-2*margin-14);
+      const pLines=(c.points||[]).map(x=>doc.splitTextToSize("- "+x,pageW-2*margin-16)).flat();
+      const h=6+qLines.length*4+6+aLines.length*4+6+mLines.length*4+pLines.length*4+(c.ref?5:0)+8;
+      ensure(Math.min(h,pageH-2*margin));
+      doc.setFillColor(...BLUE);doc.rect(margin,y,2,Math.min(h-3,pageH-y-20),"F");
+      doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.setTextColor(55,55,55);
+      doc.text(qLines,margin+6,y+5); let yy=y+5+qLines.length*4+3;
+      doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(100,100,100);doc.text("Votre reponse :",margin+6,yy);yy+=4;
+      doc.setFont("helvetica","normal");doc.setTextColor(60,60,60);
+      aLines.forEach(l=>{ensure(5);doc.text(l,margin+10,yy);yy+=4;});
+      yy+=3;
+      doc.setFont("helvetica","bold");doc.setTextColor(40,100,60);ensure(5);doc.text("Reponse attendue :",margin+6,yy);yy+=4;
+      doc.setFont("helvetica","normal");doc.setTextColor(60,80,65);
+      mLines.forEach(l=>{ensure(5);doc.text(l,margin+10,yy);yy+=4;});
+      pLines.forEach(l=>{ensure(5);doc.text(l,margin+12,yy);yy+=4;});
+      if(c.ref){doc.setFont("helvetica","italic");doc.setTextColor(150,120,80);ensure(5);doc.text(c.ref,margin+10,yy+1);yy+=5;}
+      y=yy+6;
+    });
+  }
+
+  footer();
+  const safe=(s)=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]/g,"_");
+  const df=state.dateQuiz.toISOString().slice(0,10);
+  doc.save(`${PDF.fname}_${safe(state.nom)}_${safe(state.prenom)}_${df}.pdf`);
+
+  state.pdfGenerated=true;
+}
+</script>
+
+<script>
+(function(){
+  function libre(e){ var t=e.target; return t && (t.tagName==='TEXTAREA'||t.tagName==='INPUT'); }
+  ['copy','cut','contextmenu','dragstart'].forEach(function(ev){
+    document.addEventListener(ev,function(e){ if(!libre(e)) e.preventDefault(); });
+  });
+  document.addEventListener('keydown',function(e){
+    if(libre(e)) return;
+    var k=(e.key||'').toLowerCase();
+    if((e.ctrlKey||e.metaKey) && ['c','x','a','s','p','u'].indexOf(k)>-1) e.preventDefault();
+  });
+})();
+</script>
+</body>
+</html>

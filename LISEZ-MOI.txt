@@ -1,0 +1,50 @@
+Évaluation globale — Journée 4
+Règles de bonne conduite et contrôles
+======================================
+À placer en DERNIÈRE position de la journée 4, après le QCM du module 5.
+À configurer en activité de DÉPÔT DE FICHIER.
+
+  index.html · j4_evaluation_globale.html
+  PDF : Attestation_J4_Evaluation_globale_<NOM>_<Prénom>_<date>.pdf
+
+CONTENU — 40 questions, environ 1 h 30
+  22 questions à choix (notées)  +  18 questions ouvertes (format examen)
+
+  A · M1 — Les règles de bonne conduite ................. 5 QCM + 4 ouvertes
+  B · M2 — Rémunération et conflits d'intérêts .......... 4 QCM + 4 ouvertes
+  C · M3 — Prévention et traitement du surendettement ... 5 QCM + 3 ouvertes
+  D · M4 — Les infractions et les sanctions ............. 4 QCM + 3 ouvertes
+  E · M5 — Le dispositif de contrôle .................... 4 QCM + 4 ouvertes
+
+POURCENTAGE ET SEUIL
+--------------------
+Le pourcentage de réussite affiché en fin d'évaluation porte sur les 22 questions
+à choix. Seuil fixé à 70 %, conformément à l'exigence de l'examen.
+
+Les deux messages de fin rappellent le format de l'épreuve réelle :
+55 questions de type QCM, 45 questions ouvertes, 70 % de réussite exigés.
+
+En dessous de 70 %, le stagiaire est invité, dans cet ordre : consulter le bilan
+par thème, RELIRE LES FICHES MÉMO des modules concernés, reprendre les exemples
+commentés, refaire les exercices d'entraînement, puis repasser l'évaluation.
+
+Les 18 questions ouvertes ne sont pas notées automatiquement : la réponse attendue
+et les points de correction s'affichent à la validation, et la rédaction du
+stagiaire est reproduite dans l'attestation pour relecture par le formateur.
+
+Copier-coller désactivé. Une seule attestation par session.
+
+TROIS POINTS SUR LESQUELS LE CORRIGÉ EST DÉLIBÉRÉMENT PRÉCIS
+------------------------------------------------------------
+1. Les articles R. 519-27 à R. 519-33 sont des « règles supplémentaires
+   applicables aux courtiers et à leurs mandataires » — un mandataire exclusif
+   n'analyse pas le marché (thème A).
+2. L'article L. 711-1 vise les dettes PROFESSIONNELLES ET NON PROFESSIONNELLES
+   depuis le 16 février 2022 (thème C).
+3. L'arrêté du 3 novembre 2014 ne s'applique PAS aux IOBSP ; le pont est la
+   position ACPR 2013-P-01 (thème E).
+
+  <iframe src="https://<compte>.github.io/<depot>/j4_evaluation_globale/"
+          width="100%" height="1000" frameborder="0" allowfullscreen allow="fullscreen"></iframe>
+
+TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A
